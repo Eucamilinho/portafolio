@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="100%" height="100%">
+  <defs>
+    <linearGradient id="p1Grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="40%" stop-color="#ec4899"/>
+      <stop offset="100%" stop-color="#8b5cf6"/>
+    </linearGradient>
+    <radialGradient id="spot1" cx="60%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#ec4899" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#181818" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Surface Background (Elevated Graphite) -->
+  <rect width="800" height="1000" fill="#262626"/>
+  <rect width="800" height="1000" fill="url(#spot1)"/>
+
+  <!-- Geometric Abstract Figures (SPSQ x Collectivo Style) -->
+  <g transform="translate(100, 150)">
+    <!-- Main dynamic wave -->
+    <path d="M0 600 C150 400, 250 650, 400 450 C500 300, 550 500, 600 350 L600 700 L0 700 Z" fill="url(#p1Grad)"/>
+    
+    <!-- Stylized modern figure silhouettes -->
+    <circle cx="200" cy="280" r="90" fill="#10b981"/>
+    <circle cx="450" cy="200" r="120" fill="#ec4899"/>
+    
+    <path d="M120 450 C120 360, 280 360, 280 450 Z" fill="#fafafa"/>
+    <path d="M350 400 C350 280, 550 280, 550 400 Z" fill="#8b5cf6"/>
+
+    <!-- Accent geometric arches -->
+    <path d="M220 100 A 180 180 0 0 1 580 100" fill="none" stroke="#fafafa" stroke-width="4" stroke-dasharray="12 12"/>
+    <circle cx="300" cy="480" r="40" fill="#fafafa"/>
+    <circle cx="380" cy="380" r="25" fill="#181818"/>
+  </g>
+</svg>
