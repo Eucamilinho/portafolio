@@ -106,7 +106,7 @@ export default function InstitutionModal({
           <div className="flex flex-col text-left w-full min-w-0">
             {/* Tag / Periodo */}
             {badge.period && (
-              <span className="inline-block self-start text-[10px] sm:text-[11px] uppercase tracking-wider font-medium text-[var(--text-secondary)] bg-[var(--text-primary)]/5 px-2.5 py-0.5 sm:py-1 rounded-md mb-1.5 sm:mb-2">
+              <span className="font-mono inline-block self-start text-[10px] sm:text-[11px] uppercase tracking-wider font-medium text-[var(--text-secondary)] bg-[var(--text-primary)]/5 px-2.5 py-0.5 sm:py-1 rounded-md mb-1.5 sm:mb-2">
                 {badge.period}
               </span>
             )}
@@ -114,7 +114,7 @@ export default function InstitutionModal({
             {/* Sigla y Nombre Oficial */}
             <h2
               id="modal-title"
-              className="text-[20px] sm:text-[26px] font-normal leading-tight text-[var(--text-primary)] tracking-[-0.3px]"
+              className="text-[20px] sm:text-[26px] font-medium leading-tight text-[var(--text-primary)] tracking-[-0.3px]"
             >
               {badge.name}
             </h2>
@@ -128,7 +128,7 @@ export default function InstitutionModal({
             {/* Titulación o Programa */}
             {badge.degree && (
               <div className="mt-2.5 sm:mt-3 pt-2.5 sm:pt-3 border-t border-[var(--text-primary)]/10">
-                <span className="text-[10px] sm:text-[11px] uppercase tracking-wider text-[var(--text-secondary)]/80 font-medium">
+                <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-[var(--text-secondary)]/80 font-medium">
                   Programa / Carrera
                 </span>
                 <p className="text-[13px] sm:text-[15px] font-normal text-[var(--text-primary)] mt-0.5">
@@ -150,7 +150,7 @@ export default function InstitutionModal({
                 {badge.skills.map((skill) => (
                   <span
                     key={skill}
-                    className="text-[10px] sm:text-[11px] px-2 py-0.5 rounded-md bg-[var(--bg-glass)] text-[var(--text-secondary)] border border-[var(--text-primary)]/5 font-normal"
+                    className="font-mono text-[10px] sm:text-[11px] px-2 py-0.5 rounded-md bg-[var(--bg-glass)] text-[var(--text-secondary)] border border-[var(--text-primary)]/5 font-normal"
                   >
                     {skill}
                   </span>

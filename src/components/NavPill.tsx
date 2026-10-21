@@ -1,16 +1,20 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { SITE_CONFIG } from "@/config/site";
 
 interface NavPillProps {
   brandName?: string;
+  className?: string;
 }
 
-export default function NavPill({ brandName = "Jerson" }: NavPillProps) {
+export default function NavPill({
+  brandName = SITE_CONFIG.brandName,
+  className = "absolute top-5 left-1/2 -translate-x-1/2 z-20",
+}: NavPillProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [theme, setTheme] = useState<"dark" | "light">("dark");
 
-  // Sync theme with document class on mount cleanly
   useEffect(() => {
     const rafId = requestAnimationFrame(() => {
       const isLight = document.documentElement.classList.contains("light");
@@ -33,7 +37,6 @@ export default function NavPill({ brandName = "Jerson" }: NavPillProps) {
     }
   };
 
-  // Close menu on escape key
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setIsOpen(false);
@@ -44,45 +47,42 @@ export default function NavPill({ brandName = "Jerson" }: NavPillProps) {
 
   return (
     <>
-      {/* 
-        Floating Navigation Pill (David Kirschberg Design System)
-        - Centered floating bar with 16px border-radius
-        - Inter 400 at 16px #fafafa
-        - Theme toggle (Día / Noche) + Letter Contact + Hamburger icon
-        - Margin ~24px from top viewport edge
-      */}
       <nav
         aria-label="Navegación principal"
-        className="fixed top-6 left-1/2 -translate-x-1/2 z-50 
-                   w-[min(92vw,560px)]
+        className={`${className} 
+                   w-[min(92vw,520px)]
                    flex items-center justify-between 
-                   px-6 py-2.5 
+                   px-5 py-2 
                    rounded-[16px] bg-[var(--bg-glass)] backdrop-blur-md saturate-150 shadow-[0_4px_20px_rgba(0,0,0,0.06)]
-                   select-none cursor-pointer"
-        onClick={() => setIsOpen((prev) => !prev)}
+                   select-none`}
       >
-        <span className="text-[16px] leading-none text-[var(--text-primary)] font-normal tracking-[-0.14px]">
+        <a
+          href="#top"
+          className="text-[15px] leading-none text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors font-medium tracking-[-0.015em] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--accent)] rounded px-1 py-0.5"
+        >
           {brandName}
-        </span>
+          <span aria-hidden="true" className="text-[var(--accent)] font-mono">
+            _
+          </span>
+        </a>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2">
           {/* Theme Toggle Button (Día / Noche) */}
           <button
             type="button"
-            aria-label={theme === "dark" ? "Cambiar a modo día" : "Cambiar a modo noche"}
+            aria-label={
+              theme === "dark" ? "Cambiar a modo día" : "Cambiar a modo noche"
+            }
             title={theme === "dark" ? "Modo día" : "Modo noche"}
-            onClick={(e) => {
-              e.stopPropagation();
-              toggleTheme();
-            }}
+            onClick={toggleTheme}
             className="flex items-center justify-center w-8 h-8 rounded-[10px] 
-                       bg-transparent 
-                       hover:bg-[var(--text-primary)]/10 transition-colors"
+                       bg-transparent text-[var(--text-primary)]
+                       hover:text-[var(--accent)] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--accent)]
+                       transition-colors cursor-pointer"
           >
             {theme === "dark" ? (
-              /* Sun Icon (Modo Día) */
               <svg
-                className="w-4 h-4 text-[var(--text-primary)] transition-transform duration-200 hover:rotate-45"
+                className="w-4 h-4 transition-transform duration-200 hover:rotate-45"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -92,9 +92,8 @@ export default function NavPill({ brandName = "Jerson" }: NavPillProps) {
                 <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
               </svg>
             ) : (
-              /* Moon Icon (Modo Noche) */
               <svg
-                className="w-4 h-4 text-[var(--text-primary)] transition-transform duration-200 hover:-rotate-12"
+                className="w-4 h-4 transition-transform duration-200 hover:-rotate-12"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -107,18 +106,16 @@ export default function NavPill({ brandName = "Jerson" }: NavPillProps) {
 
           {/* Contact Letter Button */}
           <a
-            href="mailto:contacto@jerson.dev"
+            href={`mailto:${SITE_CONFIG.email}`}
             aria-label="Contactar por correo"
             title="Contacto"
-            onClick={(e) => {
-              e.stopPropagation();
-            }}
             className="flex items-center justify-center w-8 h-8 rounded-[10px] 
-                       bg-transparent 
-                       hover:bg-[var(--text-primary)]/10 transition-colors group"
+                       bg-transparent text-[var(--text-primary)]
+                       hover:text-[var(--accent)] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--accent)]
+                       transition-colors"
           >
             <svg
-              className="w-4 h-4 text-[var(--text-primary)] group-hover:opacity-80 transition-colors"
+              className="w-4 h-4"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -134,7 +131,8 @@ export default function NavPill({ brandName = "Jerson" }: NavPillProps) {
             type="button"
             aria-label={isOpen ? "Cerrar menú" : "Abrir menú"}
             aria-expanded={isOpen}
-            className="flex flex-col justify-center items-center gap-[4px] w-5 h-5 focus:outline-none ml-1"
+            onClick={() => setIsOpen((prev) => !prev)}
+            className="flex flex-col justify-center items-center gap-[4px] w-7 h-7 rounded-[8px] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--accent)] cursor-pointer"
           >
             <span
               className={`block w-4 h-[1.5px] bg-[var(--text-primary)] transition-transform duration-200 ${
@@ -158,51 +156,63 @@ export default function NavPill({ brandName = "Jerson" }: NavPillProps) {
       {/* Minimalist Floating Overlay Menu */}
       {isOpen && (
         <div
-          className="fixed inset-0 z-40 bg-[var(--bg-canvas)]/80 backdrop-blur-sm flex items-start justify-center pt-24"
+          className="fixed inset-0 z-40 bg-[var(--bg-canvas)]/80 backdrop-blur-sm flex items-start justify-center pt-20"
           onClick={() => setIsOpen(false)}
         >
           <div
-            className="w-[min(90vw,360px)] rounded-[24px] bg-[var(--bg-surface)] shadow-2xl p-6 flex flex-col gap-4 select-none"
+            className="w-[min(90vw,340px)] rounded-[24px] bg-[var(--bg-surface)] shadow-2xl p-6 flex flex-col gap-3 select-none"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex flex-col gap-3">
-              <a
-                href="#projects"
-                onClick={() => setIsOpen(false)}
-                className="text-[16px] text-[var(--text-primary)] font-normal hover:opacity-80 transition-opacity flex items-center justify-between py-1"
-              >
-                <span>Proyectos</span>
-                <span className="text-[14px] text-[var(--text-secondary)]">↗</span>
-              </a>
-              <a
-                href="mailto:contacto@jerson.dev"
-                onClick={() => setIsOpen(false)}
-                className="text-[16px] text-[var(--text-primary)] font-normal hover:opacity-80 transition-opacity flex items-center justify-between py-1"
-              >
-                <span>Contacto</span>
-                <span className="text-[14px] text-[var(--text-secondary)]">↗</span>
-              </a>
-              <a
-                href="https://github.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setIsOpen(false)}
-                className="text-[16px] text-[var(--text-secondary)] font-normal hover:text-[var(--text-primary)] transition-colors flex items-center justify-between py-1"
-              >
-                <span>GitHub</span>
-                <span className="text-[14px]">↗</span>
-              </a>
-              <a
-                href="https://linkedin.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setIsOpen(false)}
-                className="text-[16px] text-[var(--text-secondary)] font-normal hover:text-[var(--text-primary)] transition-colors flex items-center justify-between py-1"
-              >
-                <span>LinkedIn</span>
-                <span className="text-[14px]">↗</span>
-              </a>
-            </div>
+            <a
+              href="#projects"
+              onClick={() => setIsOpen(false)}
+              className="text-[15px] text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors font-normal flex items-center justify-between py-1"
+            >
+              <span>Proyectos</span>
+              <span className="font-mono text-[12px] text-[var(--text-secondary)]">
+                01
+              </span>
+            </a>
+            <a
+              href="#stack"
+              onClick={() => setIsOpen(false)}
+              className="text-[15px] text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors font-normal flex items-center justify-between py-1"
+            >
+              <span>Stack</span>
+              <span className="font-mono text-[12px] text-[var(--text-secondary)]">
+                02
+              </span>
+            </a>
+            <a
+              href="#contact"
+              onClick={() => setIsOpen(false)}
+              className="text-[15px] text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors font-normal flex items-center justify-between py-1"
+            >
+              <span>Contacto</span>
+              <span className="font-mono text-[12px] text-[var(--text-secondary)]">
+                03
+              </span>
+            </a>
+            <a
+              href={SITE_CONFIG.socials.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setIsOpen(false)}
+              className="text-[15px] text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors font-normal flex items-center justify-between py-1"
+            >
+              <span>GitHub</span>
+              <span className="font-mono text-[12px]">↗</span>
+            </a>
+            <a
+              href={SITE_CONFIG.socials.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setIsOpen(false)}
+              className="text-[15px] text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors font-normal flex items-center justify-between py-1"
+            >
+              <span>LinkedIn</span>
+              <span className="font-mono text-[12px]">↗</span>
+            </a>
           </div>
         </div>
       )}

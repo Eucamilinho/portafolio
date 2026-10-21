@@ -1,11 +1,42 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
+import { SITE_CONFIG } from "@/config/site";
 import "./globals.css";
 
 const inter = Inter({
   subsets: ["latin"],
-  weight: ["400"],
+  weight: ["400", "500"],
   variable: "--font-inter",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-mono",
+  display: "swap",
+});
+
+const convection = localFont({
+  src: [
+    {
+      path: "../../public/fonts/convection/Conv.woff",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../../public/fonts/convection/Convmd.woff",
+      weight: "500",
+      style: "normal",
+    },
+    {
+      path: "../../public/fonts/convection/Convb.woff",
+      weight: "700",
+      style: "normal",
+    },
+  ],
+  variable: "--font-convection",
   display: "swap",
 });
 
@@ -18,36 +49,38 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Portfolio",
-  description:
-    "Portfolio personal enfocado en diseño minimalista y desarrollo de alta precisión.",
+  title: {
+    default: SITE_CONFIG.title,
+    template: `%s | ${SITE_CONFIG.name}`,
+  },
+  description: SITE_CONFIG.description,
   keywords: [
     "portfolio",
     "portafolio",
     "developer",
+    "frontend",
     "designer",
     "react",
     "nextjs",
     "minimalist",
   ],
-  authors: [{ name: "Portfolio" }],
-  creator: "Portfolio",
-  metadataBase: new URL("https://portfolio.local"),
+  authors: [{ name: SITE_CONFIG.name, url: SITE_CONFIG.url }],
+  creator: SITE_CONFIG.name,
+  metadataBase: new URL(SITE_CONFIG.url),
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "Portfolio",
-    description:
-      "Portfolio personal enfocado en diseño minimalista y desarrollo de alta precisión.",
+    title: SITE_CONFIG.title,
+    description: SITE_CONFIG.description,
     url: "/",
-    siteName: "Portfolio",
+    siteName: SITE_CONFIG.title,
     images: [
       {
-        url: "/avatars/avatar-1.svg",
+        url: SITE_CONFIG.ogImage,
         width: 800,
         height: 1000,
-        alt: "Portfolio Avatar",
+        alt: `${SITE_CONFIG.name} Avatar`,
       },
     ],
     locale: "es_ES",
@@ -55,10 +88,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Portfolio",
-    description:
-      "Portfolio personal enfocado en diseño minimalista y desarrollo de alta precisión.",
-    images: ["/avatars/avatar-1.svg"],
+    title: SITE_CONFIG.title,
+    description: SITE_CONFIG.description,
+    images: [SITE_CONFIG.ogImage],
   },
   robots: {
     index: true,
@@ -76,11 +108,11 @@ export const metadata: Metadata = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
-  name: "Portfolio",
-  image: "https://portfolio.local/avatars/avatar-1.svg",
-  description:
-    "Portfolio personal enfocado en diseño minimalista y desarrollo de alta precisión.",
-  url: "https://portfolio.local",
+  name: SITE_CONFIG.name,
+  image: `${SITE_CONFIG.url}${SITE_CONFIG.ogImage}`,
+  description: SITE_CONFIG.description,
+  url: SITE_CONFIG.url,
+  sameAs: [SITE_CONFIG.socials.github, SITE_CONFIG.socials.linkedin],
 };
 
 export default function RootLayout({
@@ -89,7 +121,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es" className={`${inter.variable} dark h-full`} suppressHydrationWarning>
+    <html
+      lang="es"
+      className={`${inter.variable} ${jetbrainsMono.variable} ${convection.variable} dark h-full`}
+      suppressHydrationWarning
+    >
       <head>
         <script
           dangerouslySetInnerHTML={{
@@ -112,10 +148,9 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="min-h-full bg-[var(--bg-canvas)] text-[var(--text-primary)] antialiased selection:bg-[var(--bg-surface)] selection:text-[var(--text-primary)]">
+      <body className="min-h-full bg-[var(--bg-canvas)] text-[var(--text-primary)] antialiased selection:bg-[var(--accent)]/20 selection:text-[var(--accent)]">
         {children}
       </body>
     </html>
   );
 }
-
