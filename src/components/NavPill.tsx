@@ -10,7 +10,7 @@ interface NavPillProps {
 
 export default function NavPill({
   brandName = SITE_CONFIG.brandName,
-  className = "absolute top-5 left-1/2 -translate-x-1/2 z-20",
+  className = "fixed top-5 left-1/2 -translate-x-1/2 z-50",
 }: NavPillProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [theme, setTheme] = useState<"dark" | "light">("dark");
@@ -50,21 +50,43 @@ export default function NavPill({
       <nav
         aria-label="Navegación principal"
         className={`${className} 
-                   w-[min(92vw,520px)]
+                   w-[min(92vw,580px)]
                    flex items-center justify-between 
-                   px-5 py-2 
-                   rounded-[16px] bg-[var(--bg-glass)] backdrop-blur-md saturate-150 shadow-[0_4px_20px_rgba(0,0,0,0.06)]
-                   select-none`}
+                   px-4 sm:px-5 py-2 
+                   rounded-[16px] bg-[var(--bg-glass)] backdrop-blur-md saturate-150 shadow-[0_8px_30px_rgba(0,0,0,0.25)] border border-white/10
+                   select-none transition-all duration-300`}
       >
         <a
           href="#top"
-          className="text-[15px] leading-none text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors font-medium tracking-[-0.015em] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--accent)] rounded px-1 py-0.5"
+          className="text-[15px] leading-none text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors font-medium tracking-[-0.015em] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--accent)] rounded px-1 py-0.5 shrink-0"
         >
           {brandName}
           <span aria-hidden="true" className="text-[var(--accent)] font-mono">
             _
           </span>
         </a>
+
+        {/* Navigation Links */}
+        <div className="hidden sm:flex items-center gap-1">
+          <a
+            href="#projects"
+            className="text-[13px] font-medium text-[var(--text-secondary)] hover:text-[var(--accent)] hover:bg-white/5 px-2.5 py-1 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--accent)]"
+          >
+            Proyectos
+          </a>
+          <a
+            href="#stack"
+            className="text-[13px] font-medium text-[var(--text-secondary)] hover:text-[var(--accent)] hover:bg-white/5 px-2.5 py-1 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--accent)]"
+          >
+            Stack
+          </a>
+          <a
+            href="#contact"
+            className="text-[13px] font-medium text-[var(--text-secondary)] hover:text-[var(--accent)] hover:bg-white/5 px-2.5 py-1 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--accent)]"
+          >
+            Contacto
+          </a>
+        </div>
 
         <div className="flex items-center gap-2">
           {/* Theme Toggle Button (Día / Noche) */}

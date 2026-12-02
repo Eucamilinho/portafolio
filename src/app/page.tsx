@@ -1,7 +1,7 @@
 import { createLucideIcon } from "lucide-react";
 import NavPill from "@/components/NavPill";
 import AvatarShowcase from "@/components/AvatarShowcase";
-import ProjectLibrary from "@/components/library/ProjectLibrary";
+import ProjectCollage from "@/components/ProjectCollage";
 import StackGrid from "@/components/StackGrid";
 import ColombiaClock from "@/components/ColombiaClock";
 import ScrollBlurHero from "@/components/ScrollBlurHero";
@@ -36,9 +36,12 @@ export default function Home() {
       id="top"
       className="min-h-screen w-full flex flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)] transition-colors duration-200"
     >
+      {/* Floating Global Navbar */}
+      <NavPill brandName={SITE_CONFIG.brandName} />
+
       <main className="relative flex flex-col flex-1 w-full">
         {/* Sección 1 (100vh): Color diferenciado (--bg-hero) + Desenfoque progresivo al hacer scroll */}
-        <ScrollBlurHero header={<NavPill brandName={SITE_CONFIG.brandName} />}>
+        <ScrollBlurHero>
           <div className="flex-1 flex flex-col items-center justify-center w-full">
             <AvatarShowcase />
           </div>
@@ -46,9 +49,12 @@ export default function Home() {
           {/* Minimal Scroll Indicator */}
           <a
             href="#projects"
-            aria-label="Desplazarse a la siguiente sección"
-            className="group flex flex-col items-center gap-1 text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--accent)] rounded px-2 py-1"
+            aria-label="Desplazarse a la sección de proyectos"
+            className="group flex flex-col items-center gap-1.5 text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--accent)] rounded px-3 py-1.5"
           >
+            <span className="font-mono text-[11px] tracking-widest uppercase opacity-75 group-hover:opacity-100 transition-opacity">
+              Proyectos
+            </span>
             <span
               aria-hidden="true"
               className="font-mono text-[13px] tracking-widest text-[var(--accent)] cursor-blink"
@@ -60,8 +66,10 @@ export default function Home() {
 
         {/* Contenedor de las siguientes secciones (100vh cada una) que se desliza suavemente sobre el Hero */}
         <div className="relative z-10 w-full bg-[var(--bg-canvas)] rounded-t-[32px] shadow-[0_-20px_50px_rgba(0,0,0,0.35)] transition-colors duration-300">
-          {/* Sección 2 (min-h-screen): Experiencia 3D NXE Game Library */}
-          <ProjectLibrary />
+          {/* Sección 2: Collage ordenado de proyectos en video */}
+          <div className="py-12 sm:py-20 w-full flex flex-col justify-center">
+            <ProjectCollage />
+          </div>
 
           {/* Sección 3 (100vh): Stack Tecnológico */}
           <section

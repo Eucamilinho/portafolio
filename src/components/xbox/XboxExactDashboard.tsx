@@ -25,14 +25,13 @@ interface FilterRectangle {
 }
 
 const games: DashboardItem[] = [
-  // ─── Jerson's Portfolio Projects (Featured First with AAA Game Art) ───
+  // ─── Jerson's Portfolio Projects ───
   {
     id: 10,
     name: "Coamtec (Web Platform)",
     category: "desarrollo",
     image: "/xbox/game-list/game-cover/coamtec-cover.jpg",
-    background: "/projects/coamtec.mp4",
-    isVideo: true,
+    background: "/xbox/categories/cat-desarrollo.jpg",
     projectUrl: "https://coamtec.com",
   },
   {
@@ -40,8 +39,7 @@ const games: DashboardItem[] = [
     name: "Tarjeta Pokémon 3D",
     category: "experimentos",
     image: "/xbox/game-list/game-cover/pokemon-cover.jpg",
-    background: "/projects/pokemon.mp4",
-    isVideo: true,
+    background: "/xbox/categories/cat-experimentos.jpg",
     projectUrl: "https://pokemon-card-3d.vercel.app",
   },
   {
@@ -49,46 +47,8 @@ const games: DashboardItem[] = [
     name: "App de Finanzas & Ahorro",
     category: "diseno",
     image: "/xbox/game-list/game-cover/ahorro-cover.jpg",
-    background: "/projects/ahorro.mp4",
-    isVideo: true,
+    background: "/xbox/categories/cat-diseno.jpg",
     projectUrl: "#",
-  },
-
-  // ─── Classic Xbox Games from PedroWilsonRL Repo (Categorized) ───
-  {
-    id: 2,
-    name: "Forza Horizon 5",
-    category: "desarrollo",
-    image: "/xbox/game-list/game-cover/Forza-Horizon-5.jpg",
-    background: "/xbox/game-list/game-background/Forza-Horizon-5.jpg",
-  },
-  {
-    id: 3,
-    name: "Halo 5: Guardians",
-    category: "experimentos",
-    image: "/xbox/game-list/game-cover/Halo-5-Guardians.jpg",
-    background: "/xbox/game-list/game-background/Halo-5-Guardians.jpg",
-  },
-  {
-    id: 4,
-    name: "Grand Theft Auto V",
-    category: "desarrollo",
-    image: "/xbox/game-list/game-cover/Grand-Theft-Auto-V.jpg",
-    background: "/xbox/game-list/game-background/Grand-Theft-Auto-V.jpg",
-  },
-  {
-    id: 6,
-    name: "Minecraft: Xbox One Edition",
-    category: "diseno",
-    image: "/xbox/game-list/game-cover/Minecraft.jpg",
-    background: "/xbox/game-list/game-background/Minecraft.jpg",
-  },
-  {
-    id: 8,
-    name: "The Witcher III: Complete Edition",
-    category: "experimentos",
-    image: "/xbox/game-list/game-cover/The-Witcher-3-Complete-Edition.jpg",
-    background: "/xbox/game-list/game-background/The-Witcher-3-Complete-Edition.jpg",
   },
 ];
 
@@ -97,35 +57,35 @@ const rectangles: FilterRectangle[] = [
     id: 101,
     key: "todos",
     name: "Explorar todos los proyectos",
-    image: "/xbox/Browse-Your-Games.jpg",
-    background: "/xbox/Browse-Your-Games.jpg",
+    image: "/xbox/categories/cat-todos.jpg",
+    background: "/xbox/categories/cat-todos.jpg",
   },
   {
     id: 102,
     key: "desarrollo",
     name: "Desarrollo & Stack Web",
-    image: "/xbox/Game-Pass.jpg",
-    background: "/xbox/Game-Pass.jpg",
+    image: "/xbox/categories/cat-desarrollo.jpg",
+    background: "/xbox/categories/cat-desarrollo.jpg",
   },
   {
     id: 103,
     key: "diseno",
     name: "Diseño UI/UX & Apps",
-    image: "/xbox/Spotify.jpg",
-    background: "/xbox/Spotify.jpg",
+    image: "/xbox/categories/cat-diseno.jpg",
+    background: "/xbox/categories/cat-diseno.jpg",
   },
   {
     id: 104,
     key: "experimentos",
     name: "Experimentos 3D & Shaders",
-    image: "/xbox/Xbox-Live.jpg",
-    background: "/xbox/Xbox-Live.jpg",
+    image: "/xbox/categories/cat-experimentos.jpg",
+    background: "/xbox/categories/cat-experimentos.jpg",
   },
 ];
 
 export default function XboxExactDashboard() {
   const [activeFilter, setActiveFilter] = useState<FilterCategory>("todos");
-  const [clickedGameId, setClickedGameId] = useState<number | null>(10);
+  const [clickedGameId, setClickedGameId] = useState<number | null>(null);
   const [cursorPos, setCursorPos] = useState({ x: -100, y: -100 });
   const [isInside, setIsInside] = useState(false);
   const [time, setTime] = useState<Date | null>(null);
@@ -140,6 +100,9 @@ export default function XboxExactDashboard() {
     return games.filter((g) => g.category === activeFilter);
   }, [activeFilter]);
 
+  const allItems = useMemo(() => [...games, ...rectangles], []);
+  const selectedItem = allItems.find((item) => item.id === clickedGameId);
+
   useEffect(() => {
     try {
       clickAudioRef.current = new Audio("/xbox/Sounds/PS2 Select Sound(2).mp3");
@@ -152,6 +115,18 @@ export default function XboxExactDashboard() {
     return () => clearInterval(interval);
   }, []);
 
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (gridRef.current && !gridRef.current.contains(event.target as Node)) {
+        setClickedGameId(null);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
+
   const handleGameClick = (id: number) => {
     setClickedGameId(id);
     if (clickAudioRef.current) {
@@ -162,15 +137,10 @@ export default function XboxExactDashboard() {
 
   const handleRectangleClick = (rect: FilterRectangle) => {
     setActiveFilter(rect.key);
+    setClickedGameId(rect.id);
     if (clickAudioRef.current) {
       clickAudioRef.current.currentTime = 0;
       clickAudioRef.current.play().catch(() => {});
-    }
-
-    // Automatically highlight the first game in this filtered category and update background
-    const nextGames = rect.key === "todos" ? games : games.filter((g) => g.category === rect.key);
-    if (nextGames.length > 0) {
-      setClickedGameId(nextGames[0].id);
     }
   };
 
@@ -200,10 +170,6 @@ export default function XboxExactDashboard() {
     };
   }, []);
 
-  // Determine selected game for background
-  const selectedGame = games.find((item) => item.id === clickedGameId) || filteredGames[0] || games[0];
-  const isSelectedVideo = selectedGame?.isVideo || selectedGame?.background.endsWith(".mp4");
-
   return (
     <section
       id="projects"
@@ -213,12 +179,11 @@ export default function XboxExactDashboard() {
       <div
         className="xbox-background-wrapper"
         style={{
-          backgroundImage:
-            selectedGame && !isSelectedVideo ? `url('${selectedGame.background}')` : "none",
+          backgroundImage: selectedItem ? `url('${selectedItem.background}')` : "none",
         }}
       >
-        {/* Background Video: default particle video if nothing selected, or project video if selected item has video */}
-        {!selectedGame && (
+        {/* Background Video: default particle video when no game is selected */}
+        {!selectedItem && (
           <video
             className="xbox-background-video"
             autoPlay
@@ -226,18 +191,6 @@ export default function XboxExactDashboard() {
             loop
             playsInline
             src="/xbox/Animated-Background/PlayStation 5 - Menu Background with particles.mp4"
-          />
-        )}
-
-        {selectedGame && isSelectedVideo && (
-          <video
-            key={selectedGame.background}
-            className="xbox-background-video"
-            autoPlay
-            muted
-            loop
-            playsInline
-            src={selectedGame.background}
           />
         )}
 

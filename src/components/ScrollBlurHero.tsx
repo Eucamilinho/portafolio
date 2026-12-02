@@ -33,6 +33,7 @@ export default function ScrollBlurHero({
       el.style.filter = progress > 0.005 ? `blur(${blurPx}px)` : "none";
       el.style.opacity = opacity;
       el.style.transform = `translate3d(0, ${translateY}px, 0) scale(${scale})`;
+      el.style.visibility = progress >= 0.98 ? "hidden" : "visible";
       rafId = null;
     };
 
